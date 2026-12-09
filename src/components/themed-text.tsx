@@ -3,8 +3,10 @@ import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
 import { Fonts, ThemeColor } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
+export type TextVariant = keyof typeof styles;
+
 export type ThemedTextProps = TextProps & {
-  type?: 'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code';
+  type?: TextVariant;
   themeColor?: ThemeColor;
 };
 
@@ -15,39 +17,69 @@ export function ThemedText({ style, type = 'default', themeColor, ...rest }: The
 }
 
 const styles = StyleSheet.create({
-  small: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: 500,
-  },
-  smallBold: {
-    fontSize: 14,
-    lineHeight: 20,
+  /** Large money figures. Rounded, tabular digits. */
+  display: {
+    fontFamily: Fonts.rounded,
+    fontSize: 44,
+    lineHeight: 52,
     fontWeight: 700,
+    letterSpacing: -1,
+    fontVariant: ['tabular-nums'],
+  },
+  /** Screen titles. */
+  title: {
+    fontSize: 32,
+    lineHeight: 38,
+    fontWeight: 700,
+    letterSpacing: -0.6,
+  },
+  /** Card and section headings. */
+  headline: {
+    fontSize: 17,
+    lineHeight: 22,
+    fontWeight: 600,
+    letterSpacing: -0.2,
+  },
+  /** Medium money figures (stats, rows). */
+  amount: {
+    fontFamily: Fonts.rounded,
+    fontSize: 17,
+    lineHeight: 22,
+    fontWeight: 600,
+    fontVariant: ['tabular-nums'],
   },
   default: {
     fontSize: 16,
-    lineHeight: 24,
+    lineHeight: 22,
+    fontWeight: 400,
+  },
+  defaultMedium: {
+    fontSize: 16,
+    lineHeight: 22,
     fontWeight: 500,
   },
-  title: {
-    fontSize: 48,
-    fontWeight: 600,
-    lineHeight: 52,
-  },
-  subtitle: {
-    fontSize: 32,
-    lineHeight: 44,
-    fontWeight: 600,
-  },
-  link: {
-    lineHeight: 30,
+  small: {
     fontSize: 14,
+    lineHeight: 19,
+    fontWeight: 400,
   },
-  linkPrimary: {
-    lineHeight: 30,
+  smallBold: {
     fontSize: 14,
-    color: '#3c87f7',
+    lineHeight: 19,
+    fontWeight: 600,
+  },
+  /** Uppercase section labels. */
+  overline: {
+    fontSize: 12,
+    lineHeight: 16,
+    fontWeight: 600,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+  },
+  caption: {
+    fontSize: 12,
+    lineHeight: 16,
+    fontWeight: 500,
   },
   code: {
     fontFamily: Fonts.mono,
